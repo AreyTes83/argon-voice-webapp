@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Голосовий помічник</title>
+    <meta name="theme-color" content="#17212b" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              tg: {
+                bg: "#17212b",
+                panel: "#232e3c",
+                hint: "#6c7883",
+                accent: "#5288c1",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+    <style>
+      /* Віджет ElevenLabs — мінімальна висота під мобільний екран */
+      elevenlabs-convai {
+        display: block;
+        width: 100%;
+        max-width: 28rem;
+        min-height: 22rem;
+      }
+    </style>
+  </head>
+  <body class="min-h-full bg-tg-bg text-slate-100 antialiased">
+    <div class="mx-auto flex min-h-[100dvh] max-w-lg flex-col px-4 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
+      <header class="shrink-0 border-b border-white/5 py-4">
+        <p class="text-center text-xs uppercase tracking-wide text-tg-hint">Argon</p>
+        <h1 class="text-center text-lg font-semibold text-white">Голосовий помічник</h1>
+        <p class="mt-1 text-center text-sm text-tg-hint">Розмова через ElevenLabs · дані з вашого n8n tool</p>
+      </header>
+
+      <main class="flex flex-1 flex-col items-center justify-center py-6">
+        <div
+          class="w-full rounded-2xl border border-white/10 bg-tg-panel/80 p-4 shadow-xl shadow-black/40 backdrop-blur-sm"
+        >
+          <elevenlabs-convai agent-id="agent_0801kpp20mq7erytvx9vcwbmg3f4"></elevenlabs-convai>
+        </div>
+        <p class="mt-6 max-w-sm text-center text-xs leading-relaxed text-tg-hint">
+          Дозвольте доступ до мікрофона в браузері, якщо запитає Telegram. Закрити міні-додаток — стрілка назад у
+          шапці Telegram.
+        </p>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var tg = window.Telegram && window.Telegram.WebApp;
+        if (!tg) return;
+        tg.ready();
+        tg.expand();
+        try {
+          tg.setHeaderColor("#17212b");
+          tg.setBackgroundColor("#17212b");
+        } catch (e) {}
+        if (tg.themeParams && tg.themeParams.bg_color) {
+          try {
+            document.documentElement.style.setProperty("--tg-theme-bg-color", tg.themeParams.bg_color);
+          } catch (e) {}
+        }
+      })();
+    </script>
+  </body>
+</html>
